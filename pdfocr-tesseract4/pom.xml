@@ -70,6 +70,13 @@
           <artifactId>jbig2-imageio</artifactId>
           <groupId>org.apache.pdfbox</groupId>
         </exclusion>
+        <exclusion>
+          <!-- jboss-vfs has CVE-2026-147584, CVE-2026-147578 and is used only when
+          application is deployed on JBoss/WildFly servers, so exclude this dependency.
+          Users always could add this dependency by their own. -->
+          <groupId>org.jboss</groupId>
+          <artifactId>jboss-vfs</artifactId>
+        </exclusion>
       </exclusions>
     </dependency>
     <!--Direct dependency added for commons-IO because of CVE-2024-47554 for lower versions.
