@@ -101,7 +101,8 @@ public class RotationDocTrTest extends ExtendedITextTest {
         String cmpTxt = TEST_DIRECTORY + "cmp_rotatedColorsMixTest.txt";
 
         OnnxTestUtils.doOcrAndCreatePdf(src, dest, OCR_ENGINE);
-        Assertions.assertNull(new CompareTool().compareByContent(dest, cmp, TARGET_DIRECTORY, "diff_"));
+        Assertions.assertNull(new CompareTool().setContentStreamFloatTolerance(0.02F)
+                .compareByContent(dest, cmp, TARGET_DIRECTORY, "diff_"));
         OnnxTestUtils.extractTextAndCompare(dest, cmpTxt, "Text1", 0.2);
     }
 

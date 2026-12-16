@@ -317,7 +317,7 @@ public class OnnxOcrEngine implements IOcrEngine, AutoCloseable, IProductAware {
                 return images;
             } else {
                 BufferedImage image = ImageIO.read(input);
-                if (image == null) {
+                if (image == null || image.getWidth() <= 0) {
                     throw new PdfOcrInputException(PdfOcrOnnxExceptionMessageConstant.FAILED_TO_READ_IMAGE);
                 }
                 return Collections.singletonList(image);

@@ -60,7 +60,9 @@ public class SharpenConfigMapping implements MappingConfiguration {
      */
     @Override
     public void applyMappingConfiguration(MappingConfigurator configurator) {
-        configurator.addCustomUsingForMethodInvocation("java.awt.image.BufferedImage",
+        configurator.addCustomUsingForMethodInvocation("java.awt.image.BufferedImage.getWidth",
+                Collections.singletonList("iText.Pdfocr.Onnx.Util"));
+        configurator.addCustomUsingForMethodInvocation("java.awt.image.BufferedImage.getHeight",
                 Collections.singletonList("iText.Pdfocr.Onnx.Util"));
         configurator.mapMethod("java.awt.image.BufferedImage.getWidth", "BufferedImageUtil.GetWidth");
         configurator.mapMethod("java.awt.image.BufferedImage.getHeight", "BufferedImageUtil.GetHeight");
