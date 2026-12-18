@@ -65,8 +65,7 @@ public final class InferenceConfigParser {
         if (root == null) {
             throw ConfigParserException.unexpectedValueForKey("<root>");
         }
-        return new InferenceConfig(
-                PreProcessParser.parse(root.get(PRE_PROCESS_KEY), PRE_PROCESS_KEY),
+        return new InferenceConfig(PreProcessParser.parse(root.get(PRE_PROCESS_KEY), PRE_PROCESS_KEY),
                 PostProcessParser.parse(root.get(POST_PROCESS_KEY), POST_PROCESS_KEY)
         );
     }

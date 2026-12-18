@@ -34,7 +34,7 @@ import org.junit.jupiter.api.Test;
 public class ByteArrayStreamUtilUnitTest extends ExtendedITextTest {
 
     @Test
-    public void byteArrayInputStreamReadTest() throws Exception {
+    public void byteArrayInputStreamReadTest() {
         byte[] data = ByteUtils.getIsoBytes("Hello Test");
 
         ByteArrayInputStream bis = ByteArrayStreamUtil.createByteArrayInputStream(new ByteArrayInputStream(data));

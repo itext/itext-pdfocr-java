@@ -54,11 +54,11 @@ final class NormalizeImageParser {
      */
     static NormalizeImage parse(Object yamlObj, String keyCtx) {
         // Since all fields we need are optional, we also accept null
-        if (yamlObj == null) {
+        if (null == yamlObj) {
             return new NormalizeImage(DEFAULT_MEAN, DEFAULT_STD);
         }
         final Map<Object, Object> root = YamlUtil.objToMapping(yamlObj);
-        if (root == null) {
+        if (null == root) {
             throw ConfigParserException.unexpectedValueForKey(keyCtx);
         }
         return new NormalizeImage(

@@ -65,6 +65,11 @@ import org.slf4j.LoggerFactory;
  */
 public class OnnxOcrEngine implements IOcrEngine, AutoCloseable, IProductAware {
     /**
+     * The logger.
+     */
+    private static final Logger LOGGER = LoggerFactory.getLogger(OnnxOcrEngine.class);
+
+    /**
      * Text detector. For an input image it outputs a list of text boxes.
      */
     private final IDetectionPredictor detectionPredictor;
@@ -84,11 +89,6 @@ public class OnnxOcrEngine implements IOcrEngine, AutoCloseable, IProductAware {
      * Set of properties.
      */
     private final OnnxEngineProperties properties;
-
-    /**
-     * The logger.
-     */
-    private static final Logger LOGGER = LoggerFactory.getLogger(OnnxOcrEngine.class);
 
     /**
      * Create a new OCR engine with the provided predictors.

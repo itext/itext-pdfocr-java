@@ -30,8 +30,8 @@ public class OnnxDetectionPostProcessor extends BasicDetectionPostProcessor {
     /**
      * Cached 3x3 kernel, which is used in morphological operations.
      */
-    private static final Mat OPENING_KERNEL = new Mat(3, 3, CvType.CV_8U,
-            new org.bytedeco.opencv.opencv_core.Scalar(1.0, 1.0, 1.0, 1.0));
+    private static final Mat OPENING_KERNEL =
+            new Mat(3, 3, CvType.CV_8U, new org.bytedeco.opencv.opencv_core.Scalar(1.0, 1.0, 1.0, 1.0));
 
     /**
      * Creates a new post-processor.

@@ -34,6 +34,9 @@
                 <file path="com/itextpdf/pdfocr/onnx/IOrtSessionOptionsCreator.java"/>
                 <file path="com/itextpdf/pdfocr/onnx/DefaultOrtSessionOptionsCreator.java"/>
             </fileset>
+            <fileset reason="Different ONNX Runtime telemetry handling in Java and .NET">
+                <file path="com/itextpdf/pdfocr/onnx/OrtEnvironmentProvider.java"/>
+            </fileset>
             <fileset reason="Different exception messages in Java and .NET">
                 <file path="com/itextpdf/pdfocr/onnx/DependencyLoadChecker.java"/>
                 <file path="com/itextpdf/pdfocr/onnx/DependencyLoadCheckerTest.java"/>

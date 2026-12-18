@@ -59,7 +59,7 @@ public abstract class AbstractOnnxPredictorProperties {
      * @param ortSessionOptionsCreator ONNX runtime session options creator
      */
     public AbstractOnnxPredictorProperties(String modelPath, OnnxInputProperties inputProperties,
-            IOrtSessionOptionsCreator ortSessionOptionsCreator) {
+                                           IOrtSessionOptionsCreator ortSessionOptionsCreator) {
         this.modelPath = Objects.requireNonNull(modelPath);
         this.inputProperties = Objects.requireNonNull(inputProperties);
         this.ortSessionOptionsCreator = Objects.requireNonNull(ortSessionOptionsCreator);

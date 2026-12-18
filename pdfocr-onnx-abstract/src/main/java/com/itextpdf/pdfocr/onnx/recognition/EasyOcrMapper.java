@@ -54,14 +54,14 @@ public final class EasyOcrMapper extends StringMapper {
         final String thaiLookUpString = "¢£¤¥!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~ abcdefghijklmnopqr"
                 + "stuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZกขคฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮฤเแ"
                 + "โใไะาุูิีืึั่้๊๋็์ำํฺฯๆ0123456789๑๒๓๔๕๖๗๘๙";
-        List<String> list = new ArrayList<>();
+        List<String> thaiLookUpList = new ArrayList<>();
         for (int i = 0; i < thaiLookUpString.length(); ) {
             int codePoint = thaiLookUpString.codePointAt(i);
             String symbol = new String(Character.toChars(codePoint));
-            list.add(symbol);
+            thaiLookUpList.add(symbol);
             i += Character.charCount(codePoint);
         }
-        String[] thaiLookUpTable = list.toArray(new String[0]);
+        String[] thaiLookUpTable = thaiLookUpList.toArray(new String[0]);
         // Clearing-up word separators
         for (int i = 0; i < 4; ++i) {
             thaiLookUpTable[i] = "";

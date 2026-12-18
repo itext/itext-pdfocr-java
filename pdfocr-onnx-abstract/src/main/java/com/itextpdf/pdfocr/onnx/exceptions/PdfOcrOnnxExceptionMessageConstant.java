@@ -35,6 +35,7 @@ public final class PdfOcrOnnxExceptionMessageConstant {
             "Only `channel_first: false` is supported for DecodeImage.";
     public static final String ELEM_COUNT_DOES_NOT_MATCH_SHAPE = "Data buffer element count does not match the shape.";
     public static final String FAILED_TO_CLOSE_ONNX_RUNTIME_SESSION = "Failed to close an ONNX Runtime session.";
+    public static final String FAILED_TO_INIT_ONNX_RUNTIME_ENVIRONMENT = "Failed to init ONNX Runtime environment: {0}.";
     public static final String FAILED_TO_INIT_ONNX_RUNTIME_SESSION = "Failed to init ONNX Runtime session.";
     public static final String FAILED_TO_INIT_SESSION_OPTIONS = "Failed to init ONNX Runtime session options.";
     public static final String FAILED_TO_LOAD_ONNXRUNTIME = "Failed to load ONNX Runtime native library.";

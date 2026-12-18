@@ -22,12 +22,6 @@
  */
 package com.itextpdf.pdfocr.onnx;
 
-import com.itextpdf.commons.utils.MessageFormatUtil;
-import com.itextpdf.pdfocr.exceptions.PdfOcrException;
-import com.itextpdf.pdfocr.onnx.exceptions.PdfOcrOnnxExceptionMessageConstant;
-import com.itextpdf.pdfocr.onnx.util.BatchProcessingGenerator;
-import com.itextpdf.pdfocr.onnx.util.Batching;
-
 import ai.onnxruntime.NodeInfo;
 import ai.onnxruntime.OnnxJavaType;
 import ai.onnxruntime.OnnxTensor;
@@ -38,6 +32,12 @@ import ai.onnxruntime.OrtSession;
 import ai.onnxruntime.OrtSession.Result;
 import ai.onnxruntime.TensorInfo;
 import ai.onnxruntime.ValueInfo;
+import com.itextpdf.commons.utils.MessageFormatUtil;
+import com.itextpdf.pdfocr.exceptions.PdfOcrException;
+import com.itextpdf.pdfocr.onnx.exceptions.PdfOcrOnnxExceptionMessageConstant;
+import com.itextpdf.pdfocr.onnx.util.BatchProcessingGenerator;
+import com.itextpdf.pdfocr.onnx.util.Batching;
+
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
@@ -97,10 +97,18 @@ public abstract class AbstractOnnxPredictor<T, R> implements IPredictor<T, R> {
      *
      * @param predictorProperties the predictor properties
      * @param outputShape expected shape of the output. -1 entries mean that the dimension can be
-     *                     of any size (ex. batch size)
+     * of any size (ex. batch size)
      */
     protected AbstractOnnxPredictor(AbstractOnnxPredictorProperties predictorProperties, long[] outputShape) {
         this.inputProperties = Objects.requireNonNull(predictorProperties.getInputProperties());
+
+        OrtEnvironment ortEnvironment;
+        try {
+            ortEnvironment = OrtEnvironmentProvider.getEnvironment();
+        } catch (Exception e) {
+            throw new PdfOcrException(MessageFormatUtil.format(
+                    PdfOcrOnnxExceptionMessageConstant.FAILED_TO_INIT_ONNX_RUNTIME_ENVIRONMENT, e.getMessage()), e);
+        }
 
         try {
             this.sessionOptions = predictorProperties.getOrtSessionOptionsCreator().create();
@@ -109,8 +117,7 @@ public abstract class AbstractOnnxPredictor<T, R> implements IPredictor<T, R> {
         }
 
         try {
-            this.session = OrtEnvironment.getEnvironment().createSession(predictorProperties.getModelPath(),
-                    sessionOptions);
+            this.session = ortEnvironment.createSession(predictorProperties.getModelPath(), sessionOptions);
         } catch (Exception e) {
             this.sessionOptions.close();
             throw new PdfOcrException(PdfOcrOnnxExceptionMessageConstant.FAILED_TO_INIT_ONNX_RUNTIME_SESSION, e);
@@ -187,7 +194,8 @@ public abstract class AbstractOnnxPredictor<T, R> implements IPredictor<T, R> {
     protected abstract List<R> fromOutputBuffer(List<T> inputBatch, FloatBufferMdArray outputBatch);
 
     private static OnnxTensor createTensor(FloatBufferMdArray batch) throws OrtException {
-        return OnnxTensor.createTensor(OrtEnvironment.getEnvironment(), batch.getData().getFloatBuffer(), batch.getShape());
+        return OnnxTensor.createTensor(OrtEnvironmentProvider.getEnvironment(), batch.getData().getFloatBuffer(),
+                batch.getShape());
     }
 
     /**
@@ -227,8 +235,8 @@ public abstract class AbstractOnnxPredictor<T, R> implements IPredictor<T, R> {
         final long[] inputShape = inputTensorInfo.getShape();
         if (isShapeIncompatible(properties.getShape(), inputShape)) {
             throw new IllegalArgumentException(MessageFormatUtil.format(
-                    PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_INPUT_SHAPE, Arrays.toString(properties.getShape()),
-                    Arrays.toString(inputShape)));
+                    PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_INPUT_SHAPE,
+                    Arrays.toString(properties.getShape()), Arrays.toString(inputShape)));
         }
         return inputNodeInfo.getName();
     }

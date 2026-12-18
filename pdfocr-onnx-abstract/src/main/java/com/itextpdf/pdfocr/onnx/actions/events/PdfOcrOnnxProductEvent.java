@@ -40,7 +40,7 @@ public final class PdfOcrOnnxProductEvent extends AbstractProductProcessITextEve
     private final String eventType;
 
     /**
-     * Creates an event associated with a general identifier and additional meta data.
+     * Creates an event associated with a general identifier and additional metadata.
      *
      * @param sequenceId            is an identifier associated with the event
      * @param metaInfo              is an additional meta info
@@ -48,7 +48,7 @@ public final class PdfOcrOnnxProductEvent extends AbstractProductProcessITextEve
      * @param eventConfirmationType is an event confirmation type
      */
     private PdfOcrOnnxProductEvent(SequenceId sequenceId, IMetaInfo metaInfo, String eventType,
-                                     EventConfirmationType eventConfirmationType) {
+                                   EventConfirmationType eventConfirmationType) {
         super(sequenceId, PdfOcrOnnxProductData.getInstance(), metaInfo, eventConfirmationType);
         this.eventType = eventType;
     }
@@ -63,7 +63,7 @@ public final class PdfOcrOnnxProductEvent extends AbstractProductProcessITextEve
      * @return process-image-onnx event
      */
     public static PdfOcrOnnxProductEvent createProcessImageOnnxEvent(SequenceId sequenceId, IMetaInfo metaInfo,
-                                                                         EventConfirmationType eventConfirmationType) {
+                                                                     EventConfirmationType eventConfirmationType) {
         return new PdfOcrOnnxProductEvent(sequenceId, metaInfo, PROCESS_IMAGE_ONNX, eventConfirmationType);
     }
 

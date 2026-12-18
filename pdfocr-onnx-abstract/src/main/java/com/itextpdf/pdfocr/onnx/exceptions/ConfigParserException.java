@@ -48,8 +48,8 @@ public class ConfigParserException extends PdfOcrException {
      * @return the created exception
      */
     public static ConfigParserException unexpectedValueForKey(String key) {
-        return new ConfigParserException(
-                MessageFormatUtil.format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY, key)
+        return new ConfigParserException(MessageFormatUtil.format(
+                PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY, key)
         );
     }
 
@@ -62,8 +62,8 @@ public class ConfigParserException extends PdfOcrException {
      * @return the created exception
      */
     public static ConfigParserException unexpectedKey(String key) {
-        return new ConfigParserException(
-                MessageFormatUtil.format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_CONFIG_KEY, key)
+        return new ConfigParserException(MessageFormatUtil.format(
+                PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_CONFIG_KEY, key)
         );
     }
 }

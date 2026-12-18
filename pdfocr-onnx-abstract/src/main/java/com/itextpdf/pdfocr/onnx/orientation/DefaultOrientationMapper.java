@@ -70,8 +70,8 @@ public class DefaultOrientationMapper implements IOutputLabelMapper<TextOrientat
             case 3:
                 return TextOrientation.HORIZONTAL_ROTATED_270;
             default:
-                throw new IndexOutOfBoundsException(MessageFormatUtil.format(
-                        PdfOcrOnnxExceptionMessageConstant.INDEX_OUT_OF_BOUNDS, index));
+                throw new IndexOutOfBoundsException(
+                        MessageFormatUtil.format(PdfOcrOnnxExceptionMessageConstant.INDEX_OUT_OF_BOUNDS, index));
         }
     }
 }

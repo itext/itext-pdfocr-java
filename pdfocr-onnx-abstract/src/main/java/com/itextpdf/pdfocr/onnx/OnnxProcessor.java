@@ -48,7 +48,7 @@ class OnnxProcessor {
     private final IRecognitionPredictor recognitionPredictor;
 
     OnnxProcessor(IDetectionPredictor detectionPredictor, IOrientationPredictor orientationPredictor,
-                    IRecognitionPredictor recognitionPredictor) {
+                  IRecognitionPredictor recognitionPredictor) {
         this.detectionPredictor = detectionPredictor;
         this.orientationPredictor = orientationPredictor;
         this.recognitionPredictor = recognitionPredictor;
